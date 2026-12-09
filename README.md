@@ -8,7 +8,7 @@ Run `npm run dev` from this directory. Use `npm run build` to type-check, build,
 
 ## SEO prerendering
 
-The production build prerenders public routes into `dist/`, including route-specific page content, titles, descriptions, canonical URLs, social metadata, and structured data. It writes extensionless-host-compatible route files, nested `index.html` files, and `dist/404.html`. Deploy the complete `dist/` directory and configure the host to serve the generated pages and its 404 document. Set `VITE_SITE_URL` to the canonical production origin when building; it defaults to `https://digitalsafaris.co.ke`.
+The production build prerenders public routes into `dist/`, including route-specific page content, titles, descriptions, canonical URLs, social metadata, and structured data. It generates an indexable-route-only sitemap and a robots file that allows OAI-SearchBot. It also writes extensionless-host-compatible route files, nested `index.html` files, and `dist/404.html`. Deploy the complete `dist/` directory and configure the host to serve the generated pages and return a 404 status for its 404 document. Set `VITE_SITE_URL` to the canonical production origin when building; it defaults to `https://digitalsafaris.co.ke`.
 
 
 

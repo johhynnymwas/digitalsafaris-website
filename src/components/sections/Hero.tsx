@@ -48,9 +48,9 @@ export const Hero: React.FC = () => {
 					</p>
 
 					<h1 className="mt-6 font-['Cormorant_Garamond',Georgia,'Times_New_Roman',serif] text-[clamp(3.2rem,5.8vw,5.5rem)] leading-[.94] font-semibold tracking-[-.045em] text-white">
-						Your journey.
+						Plan your Kenya trip.
 						<br />
-						<span className="text-[#f0aa56]">More connected.</span>
+						<span className="text-[#f0aa56]">All in one place.</span>
 					</h1>
 					<p className="mx-auto mt-6 max-w-xl text-[15px] leading-[1.8] text-white/80 sm:text-lg lg:mx-0">
 						Discover stays, local food, transport, and memorable experiences

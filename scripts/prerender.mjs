@@ -138,7 +138,9 @@ async function writePrerenderedPage(pathname, destinationPaths, render, getSEODa
   const html = applySEO(
     template.replace(/<div id="root"><\/div>/, rootMarkup),
     getSEOData(pathname)
-  );
+  )
+    .replace(/\r\n?/g, "\n")
+    .replace(/[ \t]+(?=\n|$)/g, "");
   for (const destinationPath of destinationPaths) {
     const outputPath = join(outputDirectory, destinationPath);
     await mkdir(dirname(outputPath), { recursive: true });
@@ -146,8 +148,17 @@ async function writePrerenderedPage(pathname, destinationPaths, render, getSEODa
   }
 }
 
+function writeSitemap(routes, getSEOData) {
+  const entries = routes
+    .map((route) => getSEOData(route))
+    .filter((seo) => seo.robots === "index, follow" && seo.canonicalUrl)
+    .map((seo) => `  <url><loc>${seo.canonicalUrl}</loc></url>`)
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
+}
+
 try {
-  const [{ createServerApp }, { getSEOData, PRERENDERED_ROUTES }] =
+  const [{ createServerApp }, { getSEOData, PRERENDERED_ROUTES, SITE_URL }] =
     await Promise.all([
       vite.ssrLoadModule("/src/entry-server.tsx"),
       vite.ssrLoadModule("/src/components/seo/metadata.ts"),
@@ -178,6 +189,22 @@ try {
     getSEOData
   );
   console.log("Generated 404.html");
+
+  const sitemap = writeSitemap(PRERENDERED_ROUTES, getSEOData);
+  await writeFile(join(outputDirectory, "sitemap.xml"), sitemap, "utf8");
+  console.log("Generated sitemap.xml from indexable prerendered routes");
+
+  const robots = [
+    "User-agent: OAI-SearchBot",
+    "Allow: /",
+    "",
+    "User-agent: *",
+    "Allow: /",
+    `Sitemap: ${SITE_URL}/sitemap.xml`,
+    "",
+  ].join("\n");
+  await writeFile(join(outputDirectory, "robots.txt"), robots, "utf8");
+  console.log("Generated robots.txt for the configured canonical origin");
 } finally {
   await vite.close();
 }

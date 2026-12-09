@@ -91,6 +91,13 @@ const pageLabels: Record<string, string> = {
   "terms-of-service": "Terms of Service",
 };
 
+const serviceTitles: Record<string, string> = {
+  accommodation: "Accommodation",
+  food: "Food & Dining",
+  transport: "Transport",
+  experiences: "Local Experiences",
+};
+
 export const PRERENDERED_ROUTES = [
   "/",
   "/about",
@@ -139,7 +146,7 @@ export function getSEOData(
   const isNotFound = !service && !pageMetadata[normalizedPath];
   const metadata = service
     ? {
-        title: `${service.badge} in Kenya | DigitalSafaris`,
+        title: `${serviceTitles[service.id] || service.badge} in Kenya | DigitalSafaris`,
         description: service.description,
       }
     : pageMetadata[normalizedPath] || {
@@ -152,7 +159,8 @@ export function getSEOData(
   const socialUrl = canonicalUrl || new URL(normalizedPath, SITE_URL).toString();
   const organizationId = `${SITE_URL}/#organization`;
   const websiteId = `${SITE_URL}/#website`;
-  const serviceId = canonicalUrl ? `${canonicalUrl}#service` : undefined;
+  const serviceId =
+    service && canonicalUrl ? `${canonicalUrl}#service` : undefined;
   const graph: Record<string, unknown>[] = [
     {
       "@type": "Organization",
@@ -161,6 +169,7 @@ export function getSEOData(
       alternateName: "Digital Safaris",
       description: siteDescription,
       url: SITE_URL,
+      logo: new URL("/logo.png", SITE_URL).toString(),
     },
     {
       "@type": "WebSite",
@@ -169,6 +178,7 @@ export function getSEOData(
       alternateName: "Digital Safaris",
       url: SITE_URL,
       description: defaultDescription,
+      inLanguage: "en-KE",
       publisher: { "@id": organizationId },
     },
   ];
@@ -192,6 +202,7 @@ export function getSEOData(
       url: canonicalUrl,
       name: metadata.title,
       description: metadata.description,
+      inLanguage: "en-KE",
       isPartOf: { "@id": websiteId },
       mainEntity: serviceId
         ? { "@id": serviceId }
