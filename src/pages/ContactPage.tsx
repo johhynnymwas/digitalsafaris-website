@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import axios from "axios";
 import { Mail, Phone, MapPin, Send, MessageCircle, CheckCircle2 } from "lucide-react";
 import { sendContact } from "../api/publicApi";
 import { useSiteConfig } from "../context/SiteConfigContext";
@@ -15,6 +16,7 @@ export const ContactPage: React.FC = () => {
   });
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const config = useSiteConfig();
   const whatsappUrl = `https://wa.me/${CONTACT_PHONE.replace(/\D/g, "")}`;
 
@@ -22,9 +24,17 @@ export const ContactPage: React.FC = () => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
     setSubmitting(true);
+    setSubmitError(null);
     try {
       await sendContact(formData);
       setSubmitted(true);
+    } catch (error: unknown) {
+      const message = axios.isAxiosError(error) ? error.response?.data?.message : null;
+      setSubmitError(
+        typeof message === "string"
+          ? message
+          : "We couldn't send your message. Please try again or contact us by email."
+      );
     } finally {
       setSubmitting(false);
     }
@@ -218,6 +228,12 @@ export const ContactPage: React.FC = () => {
                       className="w-full px-4 py-3 rounded-xl bg-[#f9f7f4] border border-[#e6dfd5] text-xs focus:outline-none focus:border-[#c47c2b]"
                     ></textarea>
                   </div>
+
+                  {submitError && (
+                    <p role="alert" className="text-sm text-red-700">
+                      {submitError}
+                    </p>
+                  )}
 
                   <button
                     type="submit"

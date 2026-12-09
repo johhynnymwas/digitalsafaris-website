@@ -1,32 +1,14 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DigitalSafaris Marketing Website
 
-## Getting Started
+This React and Vite application is the public marketing website.
 
-First, run the development server:
+## Development
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Run `npm run dev` from this directory. Use `npm run build` to type-check, build, and prerender the production site.
 
-Open [http://localhost:3003](http://localhost:3003) with your browser to see the result.
+## SEO prerendering
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The production build prerenders public routes into `dist/`, including route-specific page content, titles, descriptions, canonical URLs, social metadata, and structured data. It writes extensionless-host-compatible route files, nested `index.html` files, and `dist/404.html`. Deploy the complete `dist/` directory and configure the host to serve the generated pages and its 404 document. Set `VITE_SITE_URL` to the canonical production origin when building; it defaults to `https://digitalsafaris.co.ke`.
 
 
 

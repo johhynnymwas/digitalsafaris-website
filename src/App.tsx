@@ -1,5 +1,10 @@
 import React, { lazy, Suspense, useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  useLocation,
+} from "react-router-dom";
 import { Navbar } from "./components/layout/Navbar";
 import { Footer } from "./components/layout/Footer";
 import { ChatWidget } from "./components/chat/ChatWidget";
@@ -29,6 +34,52 @@ const ScrollToTop = () => {
   }, [pathname]);
   return null;
 };
+
+const AppShell: React.FC = () => {
+  return (
+    <div className="flex min-h-screen flex-col overflow-x-hidden">
+      <Navbar />
+      <main className="flex-grow overflow-x-hidden">
+        <Suspense
+          fallback={
+            <div className="flex min-h-[50vh] items-center justify-center" role="status">
+              <span className="h-8 w-8 animate-spin rounded-full border-4 border-[#e6dfd5] border-t-[#c47c2b]" />
+              <span className="sr-only">Loading page</span>
+            </div>
+          }
+        >
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/how-it-works" element={<HowItWorksPage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/services/:type" element={<ServiceDetailPage />} />
+            <Route path="/businesses" element={<BusinessesPage />} />
+            <Route path="/faq" element={<FAQPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/get-started" element={<GetStartedPage />} />
+            <Route path="/partner-registration" element={<PartnerRegistrationPage />} />
+            <Route path="/partner-registration/confirmation" element={<PartnerRegistrationConfirmationPage />} />
+            <Route path="/downloads" element={<DownloadsPage />} />
+            <Route path="/privacy-policy" element={<LegalPage documentType="privacy-policy" />} />
+            <Route path="/terms-of-service" element={<LegalPage documentType="terms-of-service" />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
+      </main>
+      <Footer />
+      <ChatWidget />
+    </div>
+  );
+};
+
+export const AppContent: React.FC = () => (
+  <SiteConfigProvider>
+    <ScrollToTop />
+    <SEO />
+    <AppShell />
+  </SiteConfigProvider>
+);
 
 export const App: React.FC = () => {
   useEffect(() => {
@@ -68,43 +119,7 @@ export const App: React.FC = () => {
 
   return (
     <Router>
-      <SiteConfigProvider>
-        <ScrollToTop />
-        <SEO />
-        <div className="flex flex-col min-h-screen overflow-x-hidden">
-          <Navbar />
-          <main className="flex-grow overflow-x-hidden">
-            <Suspense
-              fallback={
-                <div className="flex min-h-[50vh] items-center justify-center" role="status">
-                  <span className="h-8 w-8 animate-spin rounded-full border-4 border-[#e6dfd5] border-t-[#c47c2b]" />
-                  <span className="sr-only">Loading page</span>
-                </div>
-              }
-            >
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="/how-it-works" element={<HowItWorksPage />} />
-                <Route path="/services" element={<ServicesPage />} />
-                <Route path="/services/:type" element={<ServiceDetailPage />} />
-                <Route path="/businesses" element={<BusinessesPage />} />
-                <Route path="/faq" element={<FAQPage />} />
-                <Route path="/contact" element={<ContactPage />} />
-                <Route path="/get-started" element={<GetStartedPage />} />
-                <Route path="/partner-registration" element={<PartnerRegistrationPage />} />
-                <Route path="/partner-registration/confirmation" element={<PartnerRegistrationConfirmationPage />} />
-                <Route path="/downloads" element={<DownloadsPage />} />
-                <Route path="/privacy-policy" element={<LegalPage documentType="privacy-policy" />} />
-                <Route path="/terms-of-service" element={<LegalPage documentType="terms-of-service" />} />
-                <Route path="*" element={<NotFoundPage />} />
-              </Routes>
-            </Suspense>
-          </main>
-          <Footer />
-          <ChatWidget />
-        </div>
-      </SiteConfigProvider>
+      <AppContent />
     </Router>
   );
 };

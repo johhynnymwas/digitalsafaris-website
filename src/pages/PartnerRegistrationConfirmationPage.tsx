@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { CheckCircle2, Mail } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import { useSiteConfig } from "../context/SiteConfigContext";
@@ -10,7 +10,11 @@ interface RegistrationLocationState {
 export const PartnerRegistrationConfirmationPage: React.FC = () => {
   const config = useSiteConfig();
   const location = useLocation();
-  const email = (location.state as RegistrationLocationState | null)?.email;
+  const [email, setEmail] = useState<string>();
+
+  useEffect(() => {
+    setEmail((location.state as RegistrationLocationState | null)?.email);
+  }, [location.state]);
 
   return (
     <main className="relative isolate flex min-h-[75vh] items-center justify-center overflow-hidden bg-[#f9f7f4] px-4 py-16 text-[#191816]">

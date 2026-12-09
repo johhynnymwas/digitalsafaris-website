@@ -5,7 +5,7 @@ import { useSiteConfig } from "../../context/SiteConfigContext";
 import { LINKS } from "../../utils/links";
 
 export const Footer: React.FC = () => {
-  const currentYear = new Date().getFullYear();
+  const currentYear = __BUILD_YEAR__;
   const config = useSiteConfig();
   const customerUrl = LINKS.getCustomerUrl(config);
   const partnerPortalUrl = LINKS.getPartnerPortalUrl(config);
